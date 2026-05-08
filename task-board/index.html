@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 驱动开发成果 - 任务看板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>AI 驱动开发成果</h1>
+            <p class="subtitle">使用 Claude Code 构建的智能任务管理看板</p>
+        </header>
+
+        <div class="board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h2>待办事项</h2>
+                    <span class="count" id="todo-count">0</span>
+                </div>
+                <div class="task-list" id="todo-list"></div>
+                <button class="add-btn" onclick="addTask('todo')">+ 添加任务</button>
+            </div>
+
+            <div class="column" data-status="progress">
+                <div class="column-header">
+                    <h2>进行中</h2>
+                    <span class="count" id="progress-count">0</span>
+                </div>
+                <div class="task-list" id="progress-list"></div>
+                <button class="add-btn" onclick="addTask('progress')">+ 添加任务</button>
+            </div>
+
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h2>已完成</h2>
+                    <span class="count" id="done-count">0</span>
+                </div>
+                <div class="task-list" id="done-list"></div>
+                <button class="add-btn" onclick="addTask('done')">+ 添加任务</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>由 Kscc (Claude Code) 自动生成 | AI 驱动开发实践</p>
+        </footer>
+    </div>
+
+    <!-- 添加任务模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>添加新任务</h3>
+            <input type="text" id="task-title" placeholder="任务标题" autofocus>
+            <textarea id="task-desc" placeholder="任务描述（可选）"></textarea>
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeModal()">取消</button>
+                <button class="confirm-btn" onclick="confirmAddTask()">添加</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
